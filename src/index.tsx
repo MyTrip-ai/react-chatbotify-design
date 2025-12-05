@@ -61,6 +61,22 @@ import { useTextArea } from "./hooks/useTextArea";
 import { useToasts } from "./hooks/useToasts";
 import { useVoice } from "./hooks/useVoice";
 import { useChatHistory } from "./hooks/useChatHistory";
+import { useHandoff } from "./hooks/useHandoff";
+import { useDisplayConfig } from "./hooks/useDisplayConfig";
+
+// service imports
+import { 
+	fetchDisplayConfig, 
+	fetchDisplaySettings,
+	configToSettings,
+	clearDisplayConfigCache 
+} from "./services/DisplayConfigService";
+import { 
+	HandoffService,
+	initHandoffService,
+	getHandoffService,
+	cleanupHandoffService
+} from "./services/HandoffService";
 
 // constant imports
 import { Button } from "./constants/Button";
@@ -135,8 +151,32 @@ export {
 	useTextArea,
 	useToasts,
 	useVoice,
-	useChatHistory
+	useChatHistory,
+	useHandoff,
+	useDisplayConfig
 }
+
+// service exports
+export {
+	fetchDisplayConfig,
+	fetchDisplaySettings,
+	configToSettings,
+	clearDisplayConfigCache,
+	HandoffService,
+	initHandoffService,
+	getHandoffService,
+	cleanupHandoffService
+}
+
+// handoff type exports
+export type {
+	DisplayModeConfig
+} from "./services/DisplayConfigService";
+export type {
+	OperatorMessage,
+	ConversationModeChanged,
+	HandoffServiceConfig
+} from "./services/HandoffService";
 
 // provider export
 export {
